@@ -17,6 +17,7 @@ gist
 glow
 go
 gradle
+gum
 hashicorp/tap/vagrant
 herdr
 htop
