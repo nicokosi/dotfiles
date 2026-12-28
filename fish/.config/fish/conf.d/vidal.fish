@@ -11,10 +11,19 @@ set -gx AGENTSVIEW_PG_URL "postgres://agentsview:agentsview@dockersw.vidal.net:5
 set -gx AGENTSVIEW_PG_MACHINE "nicokosi" # instead of m machine name
 set -gx COPILOT_DIR "~/.copilot/jetbrains-sessions" # agentsview reads this folder
 
-# jcgay/glane settings (secrets live in ~/.config/fish/conf.d/local.fish, not versioned)
+# jcgay/glane settings (secrets live in the OS keyring, see the glane function)
 set -gx MASTODON_INSTANCE_URL "https://fosstodon.org"
 set -gx GLANE_SUMMARY_URL "http://localhost:11434/v1"   # e.g. Ollama
 set -gx GLANE_SUMMARY_MODEL "gemma3"
+
+# Give the tokens to glane only, instead of exporting them to every program.
+# Store one with: secret-tool store --label="glane github" service glane-github
+function glane
+    GLANE_GITHUB_TOKEN=(secret-tool lookup service glane-github) \
+    MASTODON_ACCESS_TOKEN=(secret-tool lookup service glane-mastodon) \
+    BLUESKY_APP_PASSWORD=(secret-tool lookup service glane-bluesky) \
+    command glane $argv
+end
 
 # For npm front-end tests that require Chrome:
 set -gx CHROME_BIN "/opt/google/chrome/chrome"
