@@ -6,8 +6,8 @@
 Anything you post to GitHub with my credentials (`gh`, API, MCP) must show
 it comes from you, not me: PR/issue comments, review comments, reviews,
 issue bodies, replies. End the text with a blank line then `🤖 nico-claude`.
-PR descriptions already carry the Claude Code attribution line; don't add
-both.
+PR descriptions too: end them with that signature only, without the
+`🤖 Generated with [Claude Code]` line, even where a team rule asks for both.
 
 <!-- build-brief:instructions:start -->
 ## build-brief
